@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Translater</title>
+  <meta name="description" content="Tap any word. Understand it in context.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Translater">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="app" class="app" data-tab="translate">
+
+    <!-- ============ ACTIVE TRANSLATION SCREEN (no language controls, by design) ============ -->
+    <main class="views">
+      <section id="view-translate" class="view" data-view="translate" aria-labelledby="translate-title">
+        <header class="view-header">
+          <h1 id="translate-title" class="large-title">Translate</h1>
+          <p class="direction" aria-live="polite">
+            <span class="direction-auto">Auto-detect</span>
+            <svg class="direction-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-4L12 8l-3.5 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="direction-target" class="direction-target">…</span>
+          </p>
+        </header>
+
+        <div class="segmented" role="tablist" aria-label="Input mode">
+          <button type="button" role="tab" class="segment is-active" data-mode="word" aria-selected="true">Word</button>
+          <button type="button" role="tab" class="segment" data-mode="reader" aria-selected="false">Tap-a-word Reader</button>
+        </div>
+
+        <form id="word-form" class="card input-card" data-panel="word" autocomplete="off">
+          <label class="field">
+            <span class="field-label">Word or phrase</span>
+            <input id="word-input" name="word" type="text" inputmode="text" enterkeyhint="go"
+                   autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200"
+                   placeholder="e.g. pulled it off" required>
+          </label>
+          <div class="hairline"></div>
+          <label class="field">
+            <span class="field-label">Context sentence <em>optional</em></span>
+            <textarea id="context-input" name="context" rows="2" maxlength="4000"
+                      placeholder="Where did you see it? Paste the sentence for a contextual meaning."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Translate</button>
+        </form>
+
+        <div id="reader" class="card input-card" data-panel="reader" hidden>
+          <div id="reader-compose">
+            <label class="field">
+              <span class="field-label">Subtitle, sentence or paragraph</span>
+              <textarea id="reader-input" rows="5" maxlength="4000"
+                        placeholder="Paste a subtitle block or an article sentence, then tap any word."></textarea>
+            </label>
+            <button type="button" id="reader-start" class="btn btn-primary btn-block">Read</button>
+          </div>
+          <div id="reader-view" hidden>
+            <div class="reader-toolbar">
+              <span class="reader-hint">Tap any word</span>
+              <button type="button" id="reader-edit" class="btn btn-plain btn-small">Edit text</button>
+            </div>
+            <p id="reader-text" class="reader-text" lang=""></p>
+          </div>
+        </div>
+
+        <div id="result-slot" class="result-slot" aria-live="polite"></div>
+
+        <div id="translate-empty" class="empty-state">
+          <div class="empty-glyph" aria-hidden="true">Aa</div>
+          <p>Look up any word, or paste a sentence into the Reader and tap a word to see what it means <em>right there</em>.</p>
+        </div>
+      </section>
+
+      <!-- ============ HISTORY ============ -->
+      <section id="view-history" class="view" data-view="history" aria-labelledby="history-title" hidden>
+        <header class="view-header">
+          <h1 id="history-title" class="large-title">History</h1>
+          <button type="button" id="history-clear" class="btn btn-plain btn-danger-text">Clear</button>
+        </header>
+        <label class="search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="history-search" type="search" placeholder="Search history" enterkeyhint="search" autocomplete="off">
+        </label>
+        <ul id="history-list" class="list"></ul>
+        <p id="history-empty" class="list-empty" hidden>No lookups yet.</p>
+      </section>
+
+      <!-- ============ WORDBOOK ============ -->
+      <section id="view-saved" class="view" data-view="saved" aria-labelledby="saved-title" hidden>
+        <header class="view-header">
+          <h1 id="saved-title" class="large-title">Wordbook</h1>
+        </header>
+        <label class="search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="saved-search" type="search" placeholder="Search saved words and notes" enterkeyhint="search" autocomplete="off">
+        </label>
+        <ul id="saved-list" class="list"></ul>
+        <p id="saved-empty" class="list-empty" hidden>Bookmark a translation to build your wordbook.</p>
+      </section>
+
+      <!-- ============ SETTINGS (the only place besides onboarding to change language) ============ -->
+      <section id="view-settings" class="view" data-view="settings" aria-labelledby="settings-title" hidden>
+        <header class="view-header">
+          <h1 id="settings-title" class="large-title">Settings</h1>
+        </header>
+
+        <div class="health card" id="health">
+          <span class="health-dot" id="health-dot"></span>
+          <div class="health-text">
+            <strong id="health-title">Checking engine…</strong>
+            <span id="health-detail" class="muted"></span>
+          </div>
+          <button type="button" id="health-refresh" class="btn btn-plain btn-small">Refresh</button>
+        </div>
+
+        <h2 class="group-title">Translate into</h2>
+        <div class="card group">
+          <button type="button" class="row row-disclosure" id="settings-lang-toggle" aria-expanded="false">
+            <span>Target language</span>
+            <span class="row-value" id="settings-lang-value">…</span>
+          </button>
+          <div class="lang-picker-host" id="settings-lang-host" hidden>
+            <div class="lang-picker" data-lang-picker="settings"></div>
+          </div>
+        </div>
+        <p class="group-footer">The source language is always detected automatically.</p>
+
+        <h2 class="group-title">AI engine</h2>
+        <div class="card group">
+          <div class="row row-stack">
+            <span>Provider</span>
+            <div class="segmented segmented-compact" id="provider-seg" role="radiogroup" aria-label="Provider">
+              <button type="button" class="segment" data-value="auto">Auto</button>
+              <button type="button" class="segment" data-value="gemini">Gemini</button>
+              <button type="button" class="segment" data-value="ollama">Ollama</button>
+              <button type="button" class="segment" data-value="mock">Mock</button>
+            </div>
+          </div>
+          <label class="row">
+            <span>Fall back to Ollama</span>
+            <input type="checkbox" class="switch" id="fallback-toggle">
+          </label>
+          <div class="row row-stack">
+            <span>Explanation style</span>
+            <div class="segmented segmented-compact" id="style-seg" role="radiogroup" aria-label="Explanation style">
+              <button type="button" class="segment" data-value="concise">Concise</button>
+              <button type="button" class="segment" data-value="detailed">Detailed</button>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="group-title">Gemini (free tier)</h2>
+        <div class="card group">
+          <div class="row">
+            <span>API key</span>
+            <span class="row-value" id="gemini-key-hint">Not set</span>
+          </div>
+          <form class="row row-stack" id="gemini-key-form" autocomplete="off">
+            <input id="gemini-key-input" type="password" class="input" placeholder="Paste a new key (AIza…)" autocomplete="off" spellcheck="false">
+            <div class="row-actions">
+              <button type="submit" class="btn btn-tinted btn-small">Save key</button>
+              <button type="button" id="gemini-key-clear" class="btn btn-plain btn-small btn-danger-text">Remove key</button>
+            </div>
+          </form>
+          <label class="row">
+            <span>Model</span>
+            <select id="gemini-model" class="select"></select>
+          </label>
+        </div>
+        <p class="group-footer">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a>. It is stored on your Mac, never in this browser.</p>
+
+        <h2 class="group-title">Ollama (local)</h2>
+        <div class="card group">
+          <label class="row">
+            <span>Model</span>
+            <select id="ollama-model" class="select"></select>
+          </label>
+        </div>
+
+        <p class="about muted">Translater · connected to <span id="server-origin"></span></p>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Sections">
+      <button type="button" class="tab is-active" data-tab="translate" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M8.5 4v2c0 4-2.4 7-5 8.5M6 10c1.2 2 3.2 3.6 6 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.5 20 4-9 4 9m-6.8-2.6h5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Translate</span>
+      </button>
+      <button type="button" class="tab" data-tab="history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>History</span>
+      </button>
+      <button type="button" class="tab" data-tab="saved">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8h10a1.2 1.2 0 0 1 1.2 1.2v15.2L12 16.4l-6.2 3.8V5A1.2 1.2 0 0 1 7 3.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Wordbook</span>
+      </button>
+      <button type="button" class="tab" data-tab="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============ FIRST-RUN ONBOARDING ============ -->
+  <section id="onboarding" class="onboarding" aria-labelledby="onboarding-title" hidden>
+    <div class="onboarding-inner">
+      <img src="/icon.svg" alt="" class="onboarding-icon" width="72" height="72">
+      <h1 id="onboarding-title" class="onboarding-title">Welcome to Translater</h1>
+      <p class="onboarding-lede">Tap any word in a subtitle or article and see what it means in that exact sentence. Set it up once — after that, there is nothing to choose.</p>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">1</span><h2>Translate into</h2></div>
+        <p class="step-note">We detect the source language automatically, so you only pick the language you think in.</p>
+        <div class="card lang-picker" data-lang-picker="onboarding"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="step-num">2</span><h2>Free AI engine</h2></div>
+        <p class="step-note">Use either one — or both, with Ollama as a fallback.</p>
+
+        <div class="card engine">
+          <div class="engine-head">
+            <strong>Gemini</strong>
+            <span class="badge" id="ob-gemini-badge">Free key</span>
+          </div>
+          <ol class="engine-steps">
+            <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and tap <em>Create API key</em>.</li>
+            <li>Paste it here. It is stored on your Mac only.</li>
+          </ol>
+          <input id="ob-gemini-key" type="password" class="input" placeholder="AIza…" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="card engine">
+          <div class="engine-head">
+            <strong>Ollama</strong>
+            <span class="badge" id="ob-ollama-badge">Checking…</span>
+          </div>
+          <p class="engine-detail muted" id="ob-ollama-detail">Runs fully offline on your Mac.</p>
+        </div>
+      </div>
+
+      <p class="onboarding-error" id="ob-error" role="alert" hidden></p>
+      <button type="button" id="ob-start" class="btn btn-primary btn-block btn-large">Start Translating</button>
+      <p class="onboarding-foot muted">You can change everything later in Settings.</p>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

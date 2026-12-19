@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Translater · Obsidian Mesh Bot">
+  <defs>
+    <clipPath id="o1-bleed"><rect width="512" height="512"/></clipPath>
+    <linearGradient id="o1-bg" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#3F3F46"/>
+      <stop offset="0.5" stop-color="#1C1C1F"/>
+      <stop offset="1" stop-color="#09090B"/>
+    </linearGradient>
+    <filter id="o1-orb" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="46"/></filter>
+    <filter id="o1-glow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="o1-soft" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/></filter>
+    <pattern id="o1-mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0.5H8M0.5 0V8" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
+      <path d="M1 0.5H4M0.5 5V8M5 4.5H8M4.5 1V4" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="o1-meshFade" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+    </radialGradient>
+    <mask id="o1-meshMask" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="url(#o1-meshFade)"/>
+    </mask>
+    <linearGradient id="o1-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="o1-head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#F4F4F5"/>
+      <stop offset="1" stop-color="#D4D4D8"/>
+    </linearGradient>
+    <linearGradient id="o1-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D4D4D8"/>
+      <stop offset="0.5" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C4C4C8"/>
+    </linearGradient>
+    <linearGradient id="o1-visor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A2A2E"/>
+      <stop offset="1" stop-color="#09090B"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#o1-bleed)">
+    <rect width="512" height="512" fill="url(#o1-bg)"/>
+    <circle cx="160" cy="140" r="150" fill="#71717A" fill-opacity="0.8" filter="url(#o1-orb)"/>
+    <circle cx="110" cy="330" r="100" fill="#52525B" fill-opacity="0.4" filter="url(#o1-orb)"/>
+    <circle cx="400" cy="420" r="150" fill="#000000" fill-opacity="0.45" filter="url(#o1-orb)"/>
+    <circle cx="370" cy="110" r="80" fill="#A1A1AA" fill-opacity="0.22" filter="url(#o1-orb)"/>
+    <rect width="512" height="512" fill="url(#o1-mesh)" mask="url(#o1-meshMask)"/>
+    <rect width="512" height="512" fill="url(#o1-sheen)"/>
+    <g transform="translate(256 256) scale(1.06) translate(-256 -256)">
+      <ellipse cx="256" cy="378" rx="104" ry="15" fill="#000000" fill-opacity="0.6" filter="url(#o1-soft)"/>
+      <rect x="249" y="148" width="14" height="48" rx="7" fill="url(#o1-metal)"/>
+      <circle cx="256" cy="142" r="22" fill="#FFFFFF" fill-opacity="0.45" filter="url(#o1-glow)"/>
+      <circle cx="256" cy="142" r="14" fill="#FFFFFF"/>
+      <rect x="138" y="246" width="24" height="64" rx="12" fill="url(#o1-metal)"/>
+      <rect x="350" y="246" width="24" height="64" rx="12" fill="url(#o1-metal)"/>
+      <rect x="154" y="186" width="204" height="174" rx="68" fill="url(#o1-head)"/>
+      <rect x="155.5" y="187.5" width="201" height="171" rx="66.5" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+      <rect x="180" y="228" width="152" height="84" rx="42" fill="url(#o1-visor)"/>
+      <rect x="180.75" y="228.75" width="150.5" height="82.5" rx="41.25" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="1.5"/>
+      <path d="M206 246 Q256 232 306 246" fill="none" stroke="#FFFFFF" stroke-opacity="0.13" stroke-width="5" stroke-linecap="round"/>
+      <g filter="url(#o1-glow)" fill="#FFFFFF" fill-opacity="0.75">
+        <rect x="212" y="252" width="26" height="36" rx="13"/>
+        <rect x="274" y="252" width="26" height="36" rx="13"/>
+      </g>
+      <rect x="215" y="254" width="20" height="32" rx="10" fill="#F4F4F5"/>
+      <rect x="277" y="254" width="20" height="32" rx="10" fill="#F4F4F5"/>
+      <path d="M366 130 Q370.4 145.6 386 150 Q370.4 154.4 366 170 Q361.6 154.4 346 150 Q361.6 145.6 366 130 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+      <circle cx="392" cy="182" r="5" fill="#FFFFFF" fill-opacity="0.55"/>
+    </g>
+  </g>
+</svg>

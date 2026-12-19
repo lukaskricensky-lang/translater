@@ -1,0 +1,81 @@
+# XcodeGen spec — run `xcodegen generate` in this folder, then open TranslaterIOS.xcodeproj.
+name: TranslaterIOS
+
+options:
+  bundleIdPrefix: app.translater
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""            # set your team ID here (or pick it in Xcode → Signing & Capabilities)
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+packages:
+  TranslaterApple:
+    path: ..                         # apple/Package.swift → product `TranslaterCore`
+
+targets:
+  TranslaterIOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources
+      - path: Shared
+      - path: Assets.xcassets
+    dependencies:
+      - package: TranslaterApple
+        product: TranslaterCore
+      - target: TranslaterShareExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.translater.ios
+        PRODUCT_NAME: Translater
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: TranslaterIOS.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  TranslaterShareExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: ShareExtension
+        excludes:
+          - "*.plist"
+          - "*.entitlements"
+      - path: Shared
+      - path: Sources/ResultCardView.swift
+      - path: Assets.xcassets
+    dependencies:
+      - package: TranslaterApple
+        product: TranslaterCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.translater.ios.share
+        PRODUCT_NAME: TranslaterShareExtension
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/ShareExtension.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+
+schemes:
+  TranslaterIOS:
+    build:
+      targets:
+        TranslaterIOS: all
+        TranslaterShareExtension: all
+    run:
+      config: Debug

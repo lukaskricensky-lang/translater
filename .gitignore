@@ -1,0 +1,14 @@
+.DS_Store
+dist/
+.dev-logs/
+apple/.build/
+apple/.swiftpm/
+backend/node_modules/
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+backend/secrets.json
+backend/.env
+apple/TranslaterIOS/TranslaterIOS.xcodeproj/
+*.p12
+*.pem
